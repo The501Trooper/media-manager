@@ -29,13 +29,20 @@ flowchart LR
         RSS[Podcast RSS]
         Drop[Files dropped in<br>a to-do folder]
     end
-    YT -- "download (yt-dlp)" --> Stage[Staging folder]
-    Stage -- "background worker" --> Enc
-    Drop -- convert --> Enc{"Encode to HEVC<br>nvenc · qsv · amf · x265"}
-    Enc --> Lib["Plex library<br>Show {tvdb-…}/Season NN"]
-    Enc -. "no matching show" .-> Done[Done / review folder]
-    RSS -- podcasts --> Pod["Podcasts<br>Show/Year/NN - Title.mp3"]
-    Lib & Pod --> Archive[(Per-show archives)]
+    Enc{"Encode to HEVC<br>nvenc · qsv · amf · x265"}
+    Stage[Staging folder]
+    Lib["Plex library<br>Show {tvdb-…}/Season NN"]
+    Done[Done / review folder]
+    Pod["Podcasts<br>Show/Year/NN - Title.mp3"]
+    Archive[(Per-show archives)]
+    YT -->|"download (yt-dlp)"| Stage
+    Stage -->|background worker| Enc
+    Drop -->|convert| Enc
+    Enc --> Lib
+    Enc -.->|no matching show| Done
+    RSS -->|podcasts| Pod
+    Lib --> Archive
+    Pod --> Archive
 ```
 
 Each show has an archive file at `data/archives/<library>/<show>.txt`. Downloads and conversions both check it, so a file that has already been handled is skipped, or deleted if it turns up in a to-do folder again.
