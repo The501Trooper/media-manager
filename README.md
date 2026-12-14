@@ -22,28 +22,9 @@ It started as five separate scripts on a Windows home server (a yt-dlp downloade
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph sources [Sources]
-        YT[YouTube / Dropout /<br>Floatplane]
-        RSS[Podcast RSS]
-        Drop[Files dropped in<br>a to-do folder]
-    end
-    Enc{"Encode to HEVC<br>nvenc · qsv · amf · x265"}
-    Stage[Staging folder]
-    Lib["Plex library<br>Show {tvdb-…}/Season NN"]
-    Done[Done / review folder]
-    Pod["Podcasts<br>Show/Year/NN - Title.mp3"]
-    Archive[(Per-show archives)]
-    YT -->|"download (yt-dlp)"| Stage
-    Stage -->|background worker| Enc
-    Drop -->|convert| Enc
-    Enc --> Lib
-    Enc -.->|no matching show| Done
-    RSS -->|podcasts| Pod
-    Lib --> Archive
-    Pod --> Archive
-```
+<p align="center">
+  <img src="docs/images/pipeline.svg" alt="Sources (yt-dlp sites, to-do folders, podcast RSS) flow through staging and HEVC encoding into the Plex library, a review folder or the podcast library, all recorded in per-show archives" width="900">
+</p>
 
 Each show has an archive file at `data/archives/<library>/<show>.txt`. Downloads and conversions both check it, so a file that has already been handled is skipped, or deleted if it turns up in a to-do folder again.
 

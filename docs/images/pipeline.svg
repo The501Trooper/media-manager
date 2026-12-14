@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+      .src  { fill: #1f2a37; stroke: #3b82f6; stroke-width: 1.5; }
+      .enc  { fill: #2a1f37; stroke: #a855f7; stroke-width: 1.5; }
+      .out  { fill: #1c2e24; stroke: #22c55e; stroke-width: 1.5; }
+      .arc  { fill: #2e2a1c; stroke: #eab308; stroke-width: 1.5; }
+      .t    { fill: #e6edf3; font-size: 15px; font-weight: 600; }
+      .s    { fill: #8b949e; font-size: 12.5px; }
+      .l    { fill: #8b949e; font-size: 12px; font-style: italic; }
+      .line { stroke: #8b949e; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="900" height="360" rx="12" fill="#0d1117"/>
+
+  <!-- sources -->
+  <rect class="src" x="20" y="30" width="170" height="58" rx="8"/>
+  <text class="t" x="105" y="55" text-anchor="middle">YouTube · Dropout</text>
+  <text class="s" x="105" y="74" text-anchor="middle">Floatplane · any yt-dlp site</text>
+
+  <rect class="src" x="20" y="150" width="170" height="58" rx="8"/>
+  <text class="t" x="105" y="175" text-anchor="middle">To-do folders</text>
+  <text class="s" x="105" y="194" text-anchor="middle">files dropped by hand</text>
+
+  <rect class="src" x="20" y="272" width="170" height="58" rx="8"/>
+  <text class="t" x="105" y="297" text-anchor="middle">Podcast RSS</text>
+  <text class="s" x="105" y="316" text-anchor="middle">public or private feeds</text>
+
+  <!-- staging -->
+  <rect class="card" x="250" y="30" width="150" height="58" rx="8"/>
+  <text class="t" x="325" y="55" text-anchor="middle">Staging folder</text>
+  <text class="s" x="325" y="74" text-anchor="middle">download</text>
+
+  <!-- encode -->
+  <rect class="enc" x="460" y="120" width="170" height="88" rx="8"/>
+  <text class="t" x="545" y="150" text-anchor="middle">Encode to HEVC</text>
+  <text class="s" x="545" y="170" text-anchor="middle">nvenc · qsv · amf · x265</text>
+  <text class="s" x="545" y="189" text-anchor="middle">size guard, safe rename</text>
+
+  <!-- outputs -->
+  <rect class="out" x="690" y="30" width="190" height="58" rx="8"/>
+  <text class="t" x="785" y="55" text-anchor="middle">Plex library</text>
+  <text class="s" x="785" y="74" text-anchor="middle">Show {tvdb-…}/Season NN</text>
+
+  <rect class="card" x="690" y="150" width="190" height="58" rx="8"/>
+  <text class="t" x="785" y="175" text-anchor="middle">Done / review</text>
+  <text class="s" x="785" y="194" text-anchor="middle">no matching show</text>
+
+  <rect class="out" x="460" y="272" width="170" height="58" rx="8"/>
+  <text class="t" x="545" y="297" text-anchor="middle">Podcast library</text>
+  <text class="s" x="545" y="316" text-anchor="middle">Show/Year/NN - Title.mp3</text>
+
+  <rect class="arc" x="690" y="272" width="190" height="58" rx="8"/>
+  <text class="t" x="785" y="297" text-anchor="middle">Per-show archives</text>
+  <text class="s" x="785" y="316" text-anchor="middle">never twice</text>
+
+  <!-- arrows -->
+  <path class="line" d="M190,59 L248,59"/>
+  <path class="line" d="M400,59 C430,59 430,140 458,140"/>
+  <text class="l" x="418" y="112">worker</text>
+  <path class="line" d="M190,179 L458,179"/>
+  <text class="l" x="300" y="171">convert</text>
+  <path class="line" d="M630,140 C660,140 660,59 688,59"/>
+  <path class="line dash" d="M630,179 L688,179"/>
+  <path class="line" d="M190,301 L458,301"/>
+  <text class="l" x="298" y="293">podcasts</text>
+  <path class="line" d="M630,301 L688,301"/>
+  <path class="line dash" d="M880,66 C897,66 897,294 882,294"/>
+</svg>
