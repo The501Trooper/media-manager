@@ -1,0 +1,139 @@
+# media.yaml: every show the app downloads and converts. Copy to media.yaml and edit.
+# Check it with:  python -m media_manager shows
+#
+# Settings resolve in this order, later ones winning:
+#   defaults -> the show's source -> its library -> the show itself
+# Keys starting with "_" are notes. Unknown keys are errors. `!secret key` reads config/secrets.yaml.
+
+# Encoders. x265 (software), nvenc, qsv and amf are built in; define an encoder of the same name
+# to override it, or a new name to add one. `priority` is the preference order (the first encoder
+# that works on this PC is used; x265 is always appended as the fallback). It is a list, or a map
+# of hostname -> list that must include `default`. A library or show may set its own `encoders: [...]`.
+encoders:
+  priority:
+    MEDIA-PC: [x265]
+    HELPER-PC: [amf, x265]
+    default: [nvenc, qsv, amf, x265]
+  # x265: {input: [], output: [-c:v, libx265, -crf, "24", -vtag, hvc1]}
+
+# Converter settings (all optional; these are the defaults).
+convert:
+  todo_dirs: ["P:/Videos/Convert/To-Do", "M:/Extra/Floatplane/To-Do"]
+  keep_source_dirs: ["M:/Extra/Floatplane/To-Do"]   # sources here are never deleted after converting
+  done_dir: "P:/Videos/Convert/Done"
+  review_dir: "//nas/Media/To-Do"
+  organize_script: "P:/Code/ffmpeg/HandbrakeSort.ps1"
+  passes: 3
+  max_size_ratio: 0.85   # an encode larger than this share of the source is discarded, source kept
+  skip_below_kbps: 600   # a video already below this overall bitrate is filed as is, not encoded (0 = always encode)
+  sweep_limit: 20        # `download` queues at most this many to-do files per run, oldest first (0 = no sweep)
+  next_run_margin_minutes: 60  # inside `run`, download and convert stop starting new encodes this long before the task's next start
+  run_minutes: 120       # ...or, when the next start is unknown, after this many minutes (0 = no limit)
+
+# `media-manager download` saves videos here first; each is converted into its library as it finishes.
+# Files left here by an interrupted run are converted on the next run.
+download:
+  staging_dir: "P:/Videos/Convert/Downloading"
+
+# Applied to every show (any show setting below may go here).
+defaults:
+  subs: false
+  embed_metadata: true
+
+# Named groups of settings. `downloader` is one of: ytdlp, youtube_library, podcast, floatplane, none.
+sources:
+  youtube:
+    downloader: ytdlp
+    resolution: 1080
+    break_on_existing: true
+    cookies: cookies/youtube.txt
+  podcasts:
+    downloader: podcast
+  floatplane:
+    downloader: floatplane
+  dropout:
+    downloader: ytdlp
+    audio_only: true
+    audio_format: mp3
+  library:
+    downloader: youtube_library
+  manual:
+    downloader: none        # files arrive by hand; the show only drives conversion/sorting
+
+# video / audio: library name -> {path, shows, <any show setting>}. A library name may appear once.
+# Show settings: name, folder, source, url, urls, filename, season, match, enabled, convert,
+#   encoders, subs, sub_langs, resolution, format, audio_only, audio_format, album, cookies,
+#   cookies_from_browser (false = use only the cookies file; default tries the browser first),
+#   referer, embed_thumbnail, embed_metadata, break_on_existing, batch_file, extra_args,
+#   metadata, youtube_replace
+# A show may be just a name. `url: a` is shorthand for `urls: [{url: a}]`; a urls item may be a string
+# or {url, filename} to give that URL its own output template.
+# season: a number, "from_name" (default for video; season read from the file name) or
+#   "auto_year" (default for audio; the release year). match: names to recognise the show by
+#   (default: [name]).
+video:
+  TV Shows:
+    path: P:/Videos/TV Shows
+    source: youtube
+    shows:
+      # ytdlp, one URL
+      - name: Game Changer (2019)
+        url: https://www.youtube.com/@Dropout/videos
+        season: from_name
+        match: [Game Changer, GameChanger]
+        subs: true
+        sub_langs: en
+      # ytdlp, several URLs, one with its own filename template
+      - name: Example Series (2020)
+        urls:
+          - https://www.youtube.com/playlist?list=PLexample
+          - url: https://www.youtube.com/watch?v=abc
+            filename: "Example Series - S00E13 - %(title)s.%(ext)s"
+        folder: Example Series (2020)/Season 01
+        resolution: 720
+        encoders: [qsv]            # this show prefers qsv, then x265
+        extra_args: ["--sleep-interval", "2"]
+      # disabled: skipped unless named with --only
+      - {name: Paused Show, url: "https://example.com/feed", enabled: false, convert: false}
+  Floatplane:
+    path: P:/Videos/Floatplane
+    source: floatplane
+    shows:
+      - name: Example Floatplane Channel
+        match: [Example Channel]
+  Manual:
+    path: P:/Videos/Manual
+    source: manual
+    shows: [Hand Made Show]
+  YouTube:
+    path: P:/Videos/YouTube
+    source: library
+    shows: [Watch Later]
+audio:
+  Podcasts:
+    path: P:/Music/Podcasts
+    source: podcasts
+    audio_format: mp3
+    shows:
+      # podcast; a private feed URL kept in config/secrets.yaml
+      - name: Example Podcast
+        url: !secret example_podcast
+        album: Example Podcast
+        season: auto_year
+      # podcast with tag overrides and ad-free replacement from local YouTube videos
+      - name: Example Show
+        url: https://example.com/feed.xml
+        metadata: {artist: Example Hosts, genre: Podcast}
+        youtube_replace:
+          enabled: true
+          youtube_dir: P:/Videos/YouTube/Example Show
+          lookback_days: 60
+  Dimension 20:
+    path: P:/Music/Dimension 20
+    source: dropout
+    shows:
+      # yt-dlp audio; each file is filed into <show>/<album>/
+      - name: Dimension 20
+        url: https://www.dropout.tv/example-series
+        album: Example Season
+        cookies: cookies/dropout.txt

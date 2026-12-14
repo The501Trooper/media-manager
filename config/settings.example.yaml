@@ -1,0 +1,37 @@
+# media-manager settings: copy to settings.yaml and fill in. Every key below is shown with its
+# default; only the plex section's server_url, token, library_section_id and library_root are
+# required, and only by `sort --plex` and `library`. Unknown keys are an error.
+# Relative paths are relative to the project folder.
+
+youtube:
+  # The YouTube watch-queue playlist that `sort` keeps in order.
+  target_playlist_id: YOUR_PLAYLIST_ID
+
+plex:
+  server_url: "http://localhost:32400"
+  token: "<X-Plex-Token>"
+  library_section_id: 10
+  library_root: 'M:\YouTube'      # single quotes: no escaping of backslashes
+  playlist_name: YouTube Queue
+  recycle_label: Recycle
+  max_height: 1080
+  scan_timeout_seconds: 600
+  max_downloads_per_run: null     # null = no limit; 1 for a first test run
+
+downloads:
+  # Library downloads (sort --plex, library) go out with the browser's cookies, then this file.
+  cookies_file: cookies/youtube-library.txt
+  cookies_browser: firefox
+  # Off while YouTube bot-checks every cookieless request from this IP.
+  try_without_cookies: false
+  # Where `library` sends video files for the converter (unless --no-convert).
+  convert_dir: "P:/Videos/Convert/To-Do"
+
+alerts:
+  # ntfy notifications. Use https://ntfy.sh or your own server. Title is "<program>: <type>";
+  # Error = priority 4, Warning = 3, Success/Info = 2.
+  server: "https://ntfy.sh"
+  topic: null                     # e.g. homelab; null prints alerts instead of sending them
+  token: null                     # access token for a protected topic (sent as a Bearer token)
+  enabled: true                   # false prints alerts instead of sending them
+  send_success: true              # false sends only Error/Warning/Info, no "finished" messages

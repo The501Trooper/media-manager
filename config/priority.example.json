@@ -1,0 +1,18 @@
+[
+  {
+    "name": "TechLinked",
+    "url": "https://www.youtube.com/@techlinked/videos",
+    "subscribed": true,
+    "check_count": 5,
+    "keywords_check": false,
+    "keywords": []
+  },
+  {
+    "name": "GameLinked",
+    "url": "https://www.youtube.com/@GameLinked/videos",
+    "subscribed": true,
+    "check_count": 3,
+    "keywords_check": false,
+    "keywords": []
+  }
+]

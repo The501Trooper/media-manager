@@ -1,0 +1,90 @@
+# Reference for jobs.yaml. Every setting is shown below; none are required in "defaults" or "presets".
+#
+# Settings resolve in order: defaults -> the item's preset -> the item itself (later wins).
+# Unknown setting names are an error, so typos are caught before anything downloads.
+# Run a different file with:  media-manager jobs config/jobs.example.yaml
+#
+# Quote filenames and URLs: a value starting with % or containing ": " breaks YAML unquoted.
+
+defaults:
+  enabled: true
+  folder: "P:/Videos/Convert/To-Do"
+  filename: "%(title)s.%(ext)s"
+  resolution: 720
+  format: null
+  audio_only: false
+  audio_format: null
+  subs: false
+  sub_langs: en
+  embed_thumbnail: true
+  embed_metadata: true
+  cookies: "./cookies/cookies.txt"
+  referer: "https://www.youtube.com/"
+  archive: null
+  break_on_existing: false
+  extra_args: []
+
+# A preset is a named group of overrides. Items opt in with "preset: dropout".
+presets:
+  dropout:
+    cookies: "./cookies/cookies-dropout.txt"
+    referer: "https://watch.dropout.tv/"
+    subs: true
+    archive: DropoutArchive.txt
+
+items:
+  # Minimal item: only a name, url and filename; everything else comes from defaults.
+  - name: Some Channel
+    url: "https://www.youtube.com/@SomeChannel/videos"
+    filename: "Some Channel (2020) - S%(upload_date>%Y)sE - %(title)s.%(ext)s"
+
+  # Every per-item setting. Values here win over the preset and defaults.
+  - name: Every override
+
+    # false skips this item without deleting it.
+    enabled: false
+
+    # Optional. Name of an entry in "presets", applied between defaults and this item.
+    preset: dropout
+
+    # Set url OR batch_file. batch_file is a text file of URLs (yt-dlp -a), relative to the project folder;
+    # the item is skipped when that file is empty.
+    url: "https://watch.dropout.tv/game-changer/season:8"
+    batch_file: null
+
+    # yt-dlp output template, joined as folder/filename. filename may include subfolders.
+    # Set folder to null to use filename alone.
+    # Template variables: https://github.com/yt-dlp/yt-dlp#output-template
+    folder: "P:/Videos/Convert/To-Do"
+    filename: "Game Changer (2019) - S08E%(playlist_index)02d - %(title)s.%(ext)s"
+
+    # Max video height (-S res:N). null = best available. Ignored when audio_only is true.
+    resolution: 1080
+
+    # Raw yt-dlp -f format string. null = yt-dlp's default (or "ba" when audio_only).
+    format: "bv*+ba/b"
+
+    # audio_only extracts audio (--extract-audio). audio_format converts it
+    # (mp3, m4a, opus, flac...); null keeps the original. Only applies when audio_only is true.
+    audio_only: false
+    audio_format: mp3
+
+    subs: true
+    sub_langs: "en,es"
+
+    embed_thumbnail: true
+    embed_metadata: true
+
+    # Set either to null to leave it off.
+    cookies: "./cookies/cookies-dropout.txt"
+    referer: "https://watch.dropout.tv/"
+
+    # Optional. File name inside data/archives/ (--download-archive). null = no archive.
+    archive: DropoutArchive.txt
+
+    # Only for newest-first sources (channel /videos tabs): stops at the first already-archived video.
+    break_on_existing: false
+
+    # Any other yt-dlp arguments, passed through as-is.
+    # Replaces (does not add to) the default/preset list.
+    extra_args: ["--limit-rate", "5M", "--ffmpeg-location", "C:/ffmpeg/"]

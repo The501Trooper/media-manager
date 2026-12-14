@@ -1,0 +1,21 @@
+# Secrets: OAuth client, YouTube token, browser cookies, settings (holds the Plex token)
+secrets/
+cookies/
+config/settings.yaml
+# Runtime state and output
+data/
+lists/
+logs/
+locks/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+
+# Show config and its secrets
+media.yaml
+config/secrets.yaml
+config/migration.yaml
+
+# Personal config (copy the .example files)
+config/jobs.yaml
+config/priority.json
